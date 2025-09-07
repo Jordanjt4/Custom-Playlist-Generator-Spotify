@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focusify Home Page</title>
+    <script src="https://kit.fontawesome.com/9c9978f0e5.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.polyfills.min.js"></script>
+    <link href="https://cdn.jsdelivr.net/npm/@yaireo/tagify/dist/tagify.css" rel="stylesheet" type="text/css" />
+    <link rel="stylesheet" href="{{url_for('static', filename='css/home.css') }}">
+    <script src="{{url_for('static', filename='js/home.js')}}" defer></script>
+</head>
+
+<body>
+    <!-- FORM -->
+    <form id="playlist-form" action="{{url_for('generate_playlist')}}" method="POST">
+    <div class="card-container">
+         <div class="card-header">
+            <!-- PROFILE PIC: default to gray square if no profile picture found-->
+            {% if profile_pic %}
+                <div class="profile-info">
+                    <img src={{profile_pic}} class="profile-pic">
+                    <p style="color: #737373;">{{name}}</p>
+                </div>
+            {% else %}
+                <div class="profile-info">
+                    <div class="empty-profile-pic"></div>
+                    <p style="color: #737373;">{{name}}</p>
+                </div>
+            {% endif %}
+            <div class="playlist-name">
+                 <label for="playlist-name">Playlist Name</label>
+                <input type="text" id="playlist-name" name="playlistName">
+            </div>
+        </div>
+
+        <!--
+        Break length is optional (becomes a regular playlist that uses the study tags)
+        Errors:
+            when no playlist or study length found
+            when total playlist length < study + break length
+        -->
+        <div class="customize-playlist-options">
+            <div>
+                <label for="playlist-length">Playlist Length:</label>
+                <div class="playlist-length">
+                    <i class="fa-regular fa-clock"></i>
+                    <input type="text" maxlength="2" pattern="\d{1,2}" inputmode="numeric" placeholder="H"
+                    id="playlist-length-hours" name="playlistHours">
+                    <p>:</p>
+                    <input type="text" maxlength="2" pattern="\d{1,2}" inputmode="numeric" placeholder="M"
+                    id="playlist-length-mins" name="playlistMins">
+                </div>
+            </div>
+
+            <div>
+                <label for="study-length">Study Duration:</label>
+                <div class="study-length">
+                    <i class="fa-regular fa-clock"></i>
+                    <input type="text" maxlength="2" pattern="\d{1,2}" inputmode="numeric" placeholder="H"
+                    id="study-length-hours" name="studyHours">
+                    <p>:</p>
+                    <input type="text" maxlength="2" pattern="\d{1,2}" inputmode="numeric" placeholder="M"
+                    id="study-length-mins" name="studyMins">
+                </div>
+            </div>
+            <input name='study-tags' class='tagify--outside' id="study-tags" placeholder='Add tags: (optional: genre, mood, artist, track...)'>
+            
+            <div>
+                <label for="break-length">Break Duration:</label>
+                <div class="break-length">
+                    <i class="fa-regular fa-clock"></i>
+                    <input type="text" maxlength="2" pattern="\d{1,2}" inputmode="numeric" placeholder="H"
+                    id="break-length-hours" name="breakHours">
+                    <p>:</p>
+                    <input type="text" maxlength="2" pattern="\d{1,2}" inputmode="numeric" placeholder="M"
+                    id="break-length-mins" name="breakMins">
+                </div>
+            </div>
+            <input name='break-tags' class='tagify--outside' id="break-tags" placeholder='Add tags: (optional: genre, mood, artist, track...)'>
+        </div>
+        {% if error %}
+            <p style="color:red; text-align: center">{{error}}</p>
+        {% endif %}
+        
+    </div>
+    <button type="submit" id="generate">Generate</button>
+    </form>
+</body>
+</html>

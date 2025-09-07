@@ -1,0 +1,195 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+.tagify {
+    --tag-bg: #C4D3EB;
+    --tag-pad: 7px 14px;
+    --tag-hover: #C4D3EB;
+}
+
+* {
+    margin: 0;
+    font-family: "Montserrat", sans-serif;
+}
+
+body {
+    background:
+        url('../images/background.png') no-repeat center center;
+    background-size: cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.card-container {
+    background-color: white;
+    width: min(92vw, 500px);
+    border-radius: 10px;
+    padding: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+}
+
+.card-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around; 
+    gap: 1rem; 
+    padding: 1rem;
+    border-bottom: 1px solid #B4B4B4;
+    flex-wrap: wrap;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+    flex: 1;
+}
+
+.profile-pic {
+    border-radius: 10px;
+    max-width: 100px;
+    flex: 1;
+}
+
+.empty-profile-pic {
+    border-radius: 10px;
+    background-color: #737373;
+    width: 100px;
+    height: 100px;
+    flex-shrink: 0;
+}
+
+.playlist-name {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+#playlist-name {
+    width: 100%;
+    height: 25px;
+    border: 1px solid #737373;
+    border-radius: 5px;
+    color: #737373;
+    font-size: 20px;
+}
+
+.customize-playlist-options {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 20px;
+}
+
+.customize-playlist-options > div {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+}
+
+.playlist-length, .study-length, .break-length {
+    display: flex;
+    align-items: center;
+    border: 1px solid #737373;
+    border-radius: 5px;
+    padding: 7px 14px;
+    font-size: 16px;
+    width: fit-content;
+    gap: 10px;
+}
+
+.playlist-length i, .study-length i, .break-length i {
+    color: #737373;
+    font-size: 18px;
+}
+
+.customize-playlist-options label {
+    flex: 0 0 140px;
+    text-align: right;
+}
+
+.playlist-length input, .study-length input, .break-length input {
+    border: none;
+    outline: none;
+    width: 2ch;
+    text-align: center;
+    font-size: 16px;
+}
+
+.playlist-length input::-webkit-inner-spin-button, 
+.playlist-length input::-webkit-outer-spin-button,
+.study-length input::-webkit-inner-spin-button, 
+.study-length input::-webkit-outer-spin-button,
+.break-length input::-webkit-inner-spin-button, 
+.break-length input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+}
+
+#study-tags, #break-tags {
+    padding: 7px 14px;
+}
+
+.tagify--outside {
+    border: 0;
+}
+
+.tagify--outside .tagify__input {
+    order: -1;
+    flex: 100%;
+    border: 1px solid #737373;
+    margin-bottom: 1em;
+    transition: .1s;
+}
+
+.tagify--outside .tagify__input:hover {
+    border-color: #737373;
+}
+
+.tagify--outside.tagify--focus .tagify__input {
+    transition: 0s;
+    border-color: #737373;
+}
+
+#generate {
+    padding: 14px;
+    background-color: #EAD9DD;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2); 
+}
+
+@media (max-width: 600px) {
+    .card-container {
+        width: min(400px, 70vw);
+    }
+
+    .customize-playlist-options > div {
+        flex-direction: column;    
+        align-items: center;
+    }
+    .customize-playlist-options label {
+        flex: none; 
+    }
+
+    .playlist-length,
+    .study-length,
+    .break-length {
+        justify-content: center; 
+    }
+}

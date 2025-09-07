@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focusify Home Page</title>
+    <script src="https://kit.fontawesome.com/9c9978f0e5.js" crossorigin="anonymous"></script>
+    <link rel="stylesheet" href="{{url_for('static', filename='css/results.css') }}">
+</head>
+
+<body>
+    <div class="card-container">
+        <div class="card-header">
+            {% if profile_pic %}
+                <div class="profile-info">
+                    <img src={{profile_pic}} class="profile-pic">
+                    <p style="color: #737373;">{{name}}</p>
+                </div>
+            {% else %}
+                <div class="profile-info">
+                    <div class="empty-profile-pic"></div>
+                    <p style="color: #737373;">{{name}}</p>
+                </div>
+            {% endif %}
+            <p class="playlist-name">{{playlist_name}}</p>
+        </div>
+
+        <div class="card-content">
+            <div class="tracks">
+                {% for t in tracks %}
+                    <div class="track-info">
+                        <div class="track-header-with-decor">
+                            <i class="fa-solid fa-music"></i>
+                            <div class="track-header">
+                                <p class="track-title">{{t["Track Name"]}}</p>
+                                <p class="artist-name">{{t["Artist Name"]}}</p>
+                            </div>
+                        </div>
+                        <p class="duration">{{t["Duration String"]}}</p>
+                    </div>
+                {% else %}
+                    <p class="empty">No track items.</p>
+                {% endfor %}
+            </div>
+        </div>
+
+    {% if successful_save %}
+        <p style="color:rgb(141, 230, 144); text-align: center">Saved to spotify successfully!</p>
+    {% endif %}
+    </div>
+    <form action="{{url_for('save_playlist')}}" method="post">
+        <button type="submit" id="add-to-spotify">Add to Spotify</button>
+    </form>
+
+</body>
